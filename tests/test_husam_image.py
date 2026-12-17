@@ -211,8 +211,12 @@ async def test_husam_image_reselect_without_preselected_pick(monkeypatch, tmp_pa
     async def _rp(**kw): pass
     monkeypatch.setattr(get_dispatcher(), "_record_pick", _rp)
 
-    # No HF_TOKEN → scorer must pick the free pollinations provider.
+    # No HF_TOKEN and no local backend → scorer must pick the free
+    # pollinations provider. (dabidabi loads the repo .env at import, so a
+    # configured CLAIR_OBSCUR_EXE would otherwise leak in and, on an idle GPU,
+    # legitimately win.)
     monkeypatch.delenv("HF_TOKEN", raising=False)
+    monkeypatch.delenv("CLAIR_OBSCUR_EXE", raising=False)
 
     task = {
         "context": {"image_call": {

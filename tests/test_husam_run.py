@@ -109,3 +109,17 @@ async def test_husam_run_selects_and_executes_returns_legacy_dict():
                 "ran_on", "provider", "task"):
         assert key in out, f"missing key: {key}"
     fake_execute.assert_awaited_once()
+
+
+def test_result_to_dict_carries_finish_reason():
+    """Overhead calls (graders, critics) must keep the provider stop reason:
+    a length-truncated grade is otherwise indistinguishable from a complete
+    one (m91: three gemma-4-31b-it grades cut mid-sentence, cause unknowable
+    because finish_reason was dropped here but kept by coulson's mapper)."""
+    from types import SimpleNamespace
+    from husam.mapping import result_to_dict
+    res = SimpleNamespace(content="x", model="p/m", model_name="m", cost=0.0,
+                          usage={}, tool_calls=None, latency=1.0, thinking=None,
+                          is_local=False, provider="p", task="reviewer",
+                          finish_reason="length")
+    assert result_to_dict(res, None)["finish_reason"] == "length"

@@ -24,6 +24,9 @@ def result_to_dict(result: Any, model: Any) -> dict:
         "ran_on": "local" if result.is_local else result.provider,
         "provider": result.provider,
         "task": result.task,
+        # Parity with coulson.dispatch_helpers: without it a length-truncated
+        # overhead answer (grader/critic) looks complete downstream.
+        "finish_reason": getattr(result, "finish_reason", None),
         "capability_score": 0.0,
         "difficulty": 5,
     }

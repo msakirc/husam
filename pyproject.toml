@@ -7,7 +7,7 @@ name = "husam"
 version = "0.1.0"
 description = "Single-call LLM worker for KutAI: grader, summarizer, classifier and image generation without an agent loop."
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-PolyForm-Strict-1.0.0"
 authors = [{ name = "Sakir Cimen" }]
 keywords = ["llm", "llm-evaluation", "ai-agents", "image-generation", "kutai"]
 classifiers = [
